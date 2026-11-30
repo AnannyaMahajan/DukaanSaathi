@@ -1,19 +1,22 @@
 'use strict';
 
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 
 /**
  * Persistent JSON data store for DukaanSaathi.
  * Auto-seeds realistic Indian kirana customers, 12 products, and today's ledger entries
- * when ./data/store.json does not yet exist.
+ * when ./data/store.json (or /tmp/dukaansaathi-store.json on Vercel) does not yet exist.
  */
 
 const DEFAULT_DATA_DIR = path.join(__dirname, '..', 'data');
 const DEFAULT_DATA_FILE = path.join(DEFAULT_DATA_DIR, 'store.json');
 
 function getDataFilePath() {
-  return process.env.DATA_FILE || DEFAULT_DATA_FILE;
+  if (process.env.DATA_FILE) return process.env.DATA_FILE;
+  if (process.env.VERCEL) return path.join(os.tmpdir(), 'dukaansaathi-store.json');
+  return DEFAULT_DATA_FILE;
 }
 
 function buildSeedData(now = new Date()) {

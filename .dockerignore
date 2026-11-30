@@ -4,6 +4,7 @@ npm-debug.log
 .env.*
 !.env.example
 data
+.vercel
 .git
 .gitignore
 README.md

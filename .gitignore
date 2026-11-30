@@ -12,7 +12,8 @@ data/
 *.sqlite
 *.db
 
-# OS / Editor files
+# OS / Editor / Platform files
+.vercel/
 .DS_Store
 Thumbs.db
 .vscode/

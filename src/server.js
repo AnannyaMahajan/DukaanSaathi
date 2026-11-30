@@ -328,13 +328,16 @@ function createApp() {
   return app;
 }
 
+const app = createApp();
+
 if (require.main === module) {
   const port = Number(process.env.PORT) || 3000;
   const host = '0.0.0.0';
-  const app = createApp();
   app.listen(port, host, () => {
     console.log(`DukaanSaathi server listening on http://${host}:${port}`);
   });
 }
 
-module.exports = { createApp };
+app.createApp = createApp;
+app.default = app;
+module.exports = app;
