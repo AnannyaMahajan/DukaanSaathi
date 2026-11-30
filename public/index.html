@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#F7EBDD">
+  <title>DukaanSaathi — बोलो, हिसाब अपने आप लिख जाएगा</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <!-- Subtle ambient drifting glow & geometric rays behind page -->
+  <div class="ambient-page-bg" aria-hidden="true"></div>
+
+  <a href="#main-content" class="skip-link">सीधे मुख्य भाग पर जाएं (Skip to main)</a>
+
+  <!-- 1. Floating Glass Pill Navbar -->
+  <header class="nav-shell">
+    <nav class="glass-navbar" aria-label="मुख्य नेविगेशन (Top Controls)">
+      <button
+        type="button"
+        id="openTapFallbackBtn"
+        class="nav-circle-btn"
+        aria-label="बिना बोले चुनें मेनू (Tap-to-Choose Menu)"
+      >
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="16" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+      </button>
+
+      <div class="nav-brand">
+        <span class="nav-brand-lotus" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="24" height="24" fill="none">
+            <path d="M16 5C13.2 9.5 12.5 14.2 16 19.5C19.5 14.2 18.8 9.5 16 5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M16 19.5C11.5 17.5 7.5 14 6 9.5C10.5 10 13.8 13 16 19.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M16 19.5C20.5 17.5 24.5 14 26 9.5C21.5 10 18.2 13 16 19.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M9 23.5C13.5 25 18.5 25 23 23.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <div class="nav-brand-text">
+          <span class="nav-brand-name">DukaanSaathi</span>
+          <span class="nav-brand-hi">दुकान साथी</span>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <div class="nav-lang-wrap">
+          <label for="langSelect" class="visually-hidden">भाषा चुनें (Select Language)</label>
+          <select id="langSelect" class="nav-lang-pill" aria-label="भाषा चुनें (Select Language)">
+            <option value="hinglish" data-sr="hi-IN" selected>Hinglish</option>
+            <option value="hi-IN" data-sr="hi-IN">हिंदी</option>
+            <option value="mr-IN" data-sr="mr-IN">मराठी</option>
+          </select>
+        </div>
+
+        <button
+          type="button"
+          id="ttsToggleBtn"
+          class="nav-pill-btn"
+          aria-pressed="true"
+          aria-label="आवाज़ चालू या बंद करें (Voice Readback)"
+        >
+          <span id="ttsIcon" class="btn-svg-wrap" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+          </span>
+          <span id="ttsLabel" class="nav-btn-label">आवाज़</span>
+        </button>
+
+        <button
+          type="button"
+          id="globalUndoBtn"
+          class="nav-undo-pill"
+          aria-label="पिछली एंट्री हटाएं (Undo Last Entry)"
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 14 4 9l5-5"></path>
+            <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5v0a5.5 5.5 0 0 1-5.5 5.5H11"></path>
+          </svg>
+          <span id="undoBtnLabel" class="nav-btn-label">पिछला हटाएं</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="page-container">
+    <!-- 2. Sunrise Mesh Hero Section -->
+    <section class="sunrise-hero" aria-labelledby="heroHeading">
+      <div class="hero-mesh-drift" aria-hidden="true"></div>
+
+      <!-- Faint decorative lotus petal line-art in inline SVG (7% opacity) -->
+      <svg class="hero-lotus-art" viewBox="0 0 600 460" fill="none" aria-hidden="true">
+        <path d="M300 30C240 135 232 258 300 390C368 258 360 135 300 30Z" stroke="white" stroke-width="2.2"/>
+        <path d="M300 390C205 345 128 258 98 135C192 152 258 228 300 390Z" stroke="white" stroke-width="1.8"/>
+        <path d="M300 390C395 345 472 258 502 135C408 152 342 228 300 390Z" stroke="white" stroke-width="1.8"/>
+        <path d="M300 390C165 380 72 315 36 220C138 222 230 282 300 390Z" stroke="white" stroke-width="1.4"/>
+        <path d="M300 390C435 380 528 315 564 220C462 222 370 282 300 390Z" stroke="white" stroke-width="1.4"/>
+      </svg>
+
+      <div class="hero-content">
+        <div class="hero-crest">
+          <svg viewBox="0 0 36 24" width="28" height="20" fill="none" aria-hidden="true">
+            <path d="M18 2C15 7.5 14.5 13 18 19C21.5 13 21 7.5 18 2Z" stroke="currentColor" stroke-width="1.7"/>
+            <path d="M18 19C12.5 16.5 8 12.5 6.5 7C11.5 7.8 15.2 11.5 18 19Z" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M18 19C23.5 16.5 28 12.5 29.5 7C24.5 7.8 20.8 11.5 18 19Z" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+          <span>DUKAAN SAATHI • किराना हमसफ़र</span>
+        </div>
+
+        <h1 id="heroHeading" class="hero-heading">
+          <span class="hero-line-solid" id="micHeading">बोलो, हिसाब अपने आप</span>
+          <span class="hero-line-faded">लिख जाएगा।</span>
+        </h1>
+
+        <p id="micSubHint" class="hero-subtitle">
+          “रमेश ने 300 रुपये का सामान लिया, 100 दिए और बाकी उधार लिख दो”
+        </p>
+
+        <!-- Giant Circular Glass-Orange Mic Button with Waveform -->
+        <div class="mic-orbit-wrap">
+          <span class="mic-pulse-ring ring-1" aria-hidden="true"></span>
+          <span class="mic-pulse-ring ring-2" aria-hidden="true"></span>
+
+          <button
+            type="button"
+            id="hugeMicBtn"
+            class="huge-mic-btn"
+            aria-label="बोलने के लिए माइक दबाएं (Tap to speak)"
+          >
+            <span class="mic-icon-glyph" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="46" height="46" fill="currentColor">
+                <path d="M12 14.5a3.5 3.5 0 0 0 3.5-3.5V5.5a3.5 3.5 0 0 0-7 0V11a3.5 3.5 0 0 0 3.5 3.5zm5.5-3.5a5.5 5.5 0 0 1-11 0H4.5a7.5 7.5 0 0 0 6.5 7.43V21.5h2v-3.07A7.5 7.5 0 0 0 19.5 11h-2z"/>
+              </svg>
+            </span>
+
+            <span class="mic-waveform" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span>
+            </span>
+
+            <span id="micBtnStateText" class="mic-btn-label">बोलो • Tap Mic</span>
+          </button>
+        </div>
+
+        <!-- Frosted Pill: "Maine suna:" -->
+        <div class="heard-frosted-pill" id="heardBox">
+          <span class="heard-pill-tag">मैंने सुना:</span>
+          <strong id="heardTranscriptText" class="heard-pill-value">माइक दबाएं या नीचे डेमो वाक्य चुनें</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Overlapping Today's Stats Strip -->
+    <section class="hero-stats-strip" aria-label="आज के मुख्य आंकड़े (Today's Highlights)">
+      <div class="stat-glass-card">
+        <span class="stat-mini-label">आज की बिक्री • Sales</span>
+        <strong class="stat-big-num" id="hdrSales" data-prefix="₹" data-value="0">₹0</strong>
+      </div>
+      <div class="stat-glass-card">
+        <span class="stat-mini-label">नकद मिला • Cash</span>
+        <strong class="stat-big-num stat-num-green" id="hdrCash" data-prefix="₹" data-value="0">₹0</strong>
+      </div>
+      <div class="stat-glass-card">
+        <span class="stat-mini-label">बाकी उधार • Udhaar</span>
+        <strong class="stat-big-num stat-num-warm" id="hdrUdhaar" data-prefix="₹" data-value="0">₹0</strong>
+      </div>
+      <div class="stat-glass-card">
+        <span class="stat-mini-label">कम स्टॉक • Low Stock</span>
+        <strong class="stat-big-num stat-num-danger" id="hdrLowStock" data-suffix=" सामान" data-value="0">0 सामान</strong>
+      </div>
+    </section>
+
+    <!-- Live region & optional info notices -->
+    <div id="liveAnnouncer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+    <div id="aiInfoBanner" class="info-banner" hidden>
+      <p id="aiInfoText"></p>
+      <button type="button" id="closeAiInfoBtn" class="pill-outline-btn">ठीक है</button>
+    </div>
+
+    <!-- 4. Pill Segmented Control Tabs with Sliding Orange Indicator -->
+    <div class="tabs-shell">
+      <div class="segmented-tablist" id="segmentedTablist" role="tablist" aria-label="दुकान विभाग (Shop Sections)">
+        <div class="tab-sliding-indicator" id="tabSlidingIndicator" aria-hidden="true"></div>
+
+        <button type="button" role="tab" id="tab-bolo" aria-selected="true" tabindex="0" data-panel="panel-bolo" class="seg-tab-btn">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+            <line x1="12" y1="19" x2="12" y2="22"></line>
+          </svg>
+          <span>बोलो <small>Bolo</small></span>
+        </button>
+
+        <button type="button" role="tab" id="tab-khata" aria-selected="false" tabindex="-1" data-panel="panel-khata" class="seg-tab-btn">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
+          </svg>
+          <span>खाता <small>Khata</small></span>
+          <span class="seg-badge" id="khataCountBadge">0</span>
+        </button>
+
+        <button type="button" role="tab" id="tab-stock" aria-selected="false" tabindex="-1" data-panel="panel-stock" class="seg-tab-btn">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m7.5 4.27 9 5.15"></path>
+            <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path>
+            <path d="m3.3 7 8.7 5 8.7-5"></path>
+            <path d="M12 22V12"></path>
+          </svg>
+          <span>स्टॉक <small>Stock</small></span>
+          <span class="seg-badge seg-badge-warn" id="lowStockCountBadge">0</span>
+        </button>
+
+        <button type="button" role="tab" id="tab-summary" aria-selected="false" tabindex="-1" data-panel="panel-summary" class="seg-tab-btn">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="20" x2="18" y2="10"></line>
+            <line x1="12" y1="20" x2="12" y2="4"></line>
+            <line x1="6" y1="20" x2="6" y2="14"></line>
+          </svg>
+          <span>हिसाब <small>Summary</small></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ================= TAB 1: BOLO (VOICE CO-PILOT) ================= -->
+    <div id="panel-bolo" role="tabpanel" aria-labelledby="tab-bolo" tabindex="0">
+      <div class="panel-stack">
+        <!-- Browser Speech Support Notice (shown only when SpeechRecognition unavailable) -->
+        <div id="speechUnsupportedBanner" class="warning-banner" hidden>
+          <strong>माइक ब्राउज़र में उपलब्ध नहीं है:</strong> कृपया Chrome इस्तेमाल करें, या नीचे टाइप करके और डेमो वाक्य चुनकर पूरा ऐप चलाएं।
+        </div>
+
+        <!-- Dynamic Co-Pilot Action Zone: Confirmation / Clarification / Success / Reminder -->
+        <div id="actionZone" class="action-zone" aria-live="polite"></div>
+
+        <!-- Tap-to-Choose Fallback Card (opens automatically after 2 unclear inputs or via top-left button) -->
+        <div id="tapFallbackCard" class="surface-card fallback-card" hidden>
+          <div class="card-head-row">
+            <h2 class="card-title">बिना बोले चुनें <span class="en-hint">Tap-to-Choose</span></h2>
+            <button type="button" id="closeTapFallbackBtn" class="pill-outline-btn">बंद करें ✕</button>
+          </div>
+          <p class="muted-copy">शोर ज़्यादा हो तो पहले ग्राहक चुनें, फिर रकम दबाएं:</p>
+
+          <div class="fallback-step">
+            <span class="step-label">1. ग्राहक चुनें:</span>
+            <div id="fallbackCustomerGrid" class="pill-wrap-grid"></div>
+          </div>
+
+          <div class="fallback-step">
+            <span class="step-label">2. रकम चुनें या लिखें:</span>
+            <div class="pill-wrap-grid amount-preset-grid">
+              <button type="button" class="preset-amt-btn" data-amt="50">₹50</button>
+              <button type="button" class="preset-amt-btn" data-amt="100">₹100</button>
+              <button type="button" class="preset-amt-btn" data-amt="150">₹150</button>
+              <button type="button" class="preset-amt-btn" data-amt="200">₹200</button>
+              <button type="button" class="preset-amt-btn" data-amt="250">₹250</button>
+              <button type="button" class="preset-amt-btn" data-amt="300">₹300</button>
+              <button type="button" class="preset-amt-btn" data-amt="500">₹500</button>
+            </div>
+            <div class="fallback-input-row">
+              <label for="fallbackCustomAmt" class="visually-hidden">रकम लिखें (Amount)</label>
+              <input type="number" id="fallbackCustomAmt" class="pill-input" placeholder="रकम ₹ (जैसे 250)" min="1">
+            </div>
+          </div>
+
+          <div class="confirm-btn-pair">
+            <button type="button" id="fallbackUdhaarBtn" class="btn-primary-pill">उधार बिक्री लिखें</button>
+            <button type="button" id="fallbackJamaBtn" class="btn-green-pill">जमा मिले लिखें</button>
+          </div>
+        </div>
+
+        <!-- 6. "Aaj ka suggestion" Soft Amber Card -->
+        <section id="smartSuggestionCard" class="suggestion-amber-card" aria-label="आज का सुझाव">
+          <div class="suggestion-left">
+            <span class="bulb-icon-circle" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path>
+                <path d="M9 18h6"></path>
+                <path d="M10 22h4"></path>
+              </svg>
+            </span>
+            <div>
+              <span class="amber-eyebrow">आज का सुझाव • Smart Suggestion</span>
+              <p id="smartSuggestionText" class="suggestion-copy">हिसाब लोड हो रहा है...</p>
+            </div>
+          </div>
+          <div id="smartSuggestionActions" class="suggestion-right"></div>
+        </section>
+
+        <!-- 7. Horizontally Scrollable Demo Phrase Pills + Distinct Noisy Shop Simulation Chip -->
+        <section class="surface-card demo-strip-card" aria-labelledby="demoChipsHeading">
+          <div class="card-head-row">
+            <div>
+              <h2 id="demoChipsHeading" class="card-title">बोलकर देखें या टैप करें <span class="en-hint">Try Demo Phrases</span></h2>
+            </div>
+          </div>
+
+          <div class="demo-pills-scroller" id="demoChipsContainer">
+            <button type="button" id="noisyShopBtn" class="demo-pill-noisy">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#8B4A5B" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 10v3"></path>
+                <path d="M6 6v11"></path>
+                <path d="M10 3v18"></path>
+                <path d="M14 8v7"></path>
+                <path d="M18 5v13"></path>
+                <path d="M22 10v3"></path>
+              </svg>
+              <span>Noisy shop (शोर टेस्ट)</span>
+            </button>
+            <button type="button" class="demo-chip" data-phrase="Ramesh ne 300 rupaye ka samaan liya, 100 diye aur baaki udhaar likh do">
+              Ramesh: ₹300 सामान, ₹100 दिए, ₹200 उधार
+            </button>
+            <button type="button" class="demo-chip" data-phrase="Suresh ne do sau pachaas diye">
+              “do sau pachaas” • Suresh ₹250 जमा
+            </button>
+            <button type="button" class="demo-chip" data-phrase="1 kilo atta Geeta ne udhaar liya">
+              1 किलो आटा उधार (Low-Stock चेतावनी)
+            </button>
+            <button type="button" class="demo-chip" data-phrase="2 kilo chini, 1 packet chai Mohan ne liya">
+              2 किलो चीनी + 1 पैकेट चाय • Mohan
+            </button>
+            <button type="button" class="demo-chip" data-phrase="Ramesh ka kitna baaki hai?">
+              Ramesh का कितना बाकी है?
+            </button>
+            <button type="button" class="demo-chip" data-phrase="Chini kitni bachi hai?">
+              चीनी कितनी बची है?
+            </button>
+            <button type="button" class="demo-chip" data-phrase="20 kilo atta aaya">
+              20 किलो आटा आया (Stock जोड़ें)
+            </button>
+            <button type="button" class="demo-chip" data-phrase="Mahesh ne dedh sau ka samaan udhaar liya">
+              नया ग्राहक Mahesh • “dedh sau” (₹150)
+            </button>
+            <button type="button" class="demo-chip" data-phrase="Ramesh ne 300 ya 800 ka samaan liya">
+              कन्फ्यूज़न: “300 ya 800?”
+            </button>
+            <button type="button" class="demo-chip" data-phrase="Suresh ko reminder bhejo">
+              Suresh को WhatsApp रिमाइंडर
+            </button>
+            <button type="button" class="demo-chip" data-phrase="Aaj ki bikri batao">
+              आज की बिक्री बताओ
+            </button>
+          </div>
+
+          <!-- Clean Pill Text Input Fallback -->
+          <form id="textCommandForm" class="text-pill-form">
+            <label for="textCommandInput" class="form-label-inline">
+              या लिखकर भेजें <span class="en-hint">(Hindi / Hinglish / Marathi)</span>
+            </label>
+            <div class="pill-form-row">
+              <input
+                type="text"
+                id="textCommandInput"
+                class="pill-input"
+                placeholder="जैसे: Ramesh ne 300 ka samaan liya, 100 diye..."
+                autocomplete="off"
+              >
+              <button type="submit" id="textSubmitBtn" class="btn-primary-pill">भेजें →</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Live Recent Ledger -->
+        <section class="surface-card" aria-labelledby="recentLedgerHeading">
+          <div class="card-head-row">
+            <h2 id="recentLedgerHeading" class="card-title">ताज़ा बही-खाता <span class="en-hint">Live Ledger</span></h2>
+            <span class="live-status-pill"><span class="live-dot"></span> LIVE</span>
+          </div>
+          <ul id="boloRecentLedgerList" class="ledger-rows" role="list"></ul>
+        </section>
+      </div>
+    </div>
+
+    <!-- ================= TAB 2: KHATA (LEDGER & UDHAAR) ================= -->
+    <div id="panel-khata" role="tabpanel" aria-labelledby="tab-khata" hidden>
+      <div class="panel-stack">
+        <section class="surface-card" aria-labelledby="pendingUdhaarHeading">
+          <div class="card-head-row">
+            <div>
+              <h2 id="pendingUdhaarHeading" class="card-title">ग्राहकों पर बाकी उधार <span class="en-hint">Pending Udhaar</span></h2>
+              <p class="muted-copy">राशि और पुरानेपन के हिसाब से क्रमबद्ध</p>
+            </div>
+            <div class="total-udhaar-chip">कुल बाकी: <strong id="khataTotalPending">₹0</strong></div>
+          </div>
+
+          <div id="WhatsAppApprovalSlot" class="whatsapp-approval-slot"></div>
+          <ul id="pendingCustomersList" class="khata-customer-rows" role="list"></ul>
+        </section>
+
+        <section class="surface-card" aria-labelledby="fullLedgerHeading">
+          <h2 id="fullLedgerHeading" class="card-title">पूरा बही-खाता <span class="en-hint">All Entries</span></h2>
+          <ul id="fullLedgerList" class="ledger-rows" role="list"></ul>
+        </section>
+      </div>
+    </div>
+
+    <!-- ================= TAB 3: STOCK (INVENTORY) ================= -->
+    <div id="panel-stock" role="tabpanel" aria-labelledby="tab-stock" hidden>
+      <div class="panel-stack">
+        <section id="lowStockSection" class="surface-card low-stock-banner-card" aria-labelledby="lowStockHeading">
+          <div class="card-head-row">
+            <h2 id="lowStockHeading" class="card-title">कम स्टॉक वाले सामान <span class="en-hint">Restock Soon</span></h2>
+          </div>
+          <ul id="lowStockList" class="stock-cards-grid" role="list"></ul>
+        </section>
+
+        <section class="surface-card" aria-labelledby="allStockHeading">
+          <div class="card-head-row">
+            <h2 id="allStockHeading" class="card-title">दुकान का पूरा स्टॉक <span class="en-hint">12 Kirana Items</span></h2>
+          </div>
+          <ul id="inventoryGrid" class="stock-cards-grid" role="list"></ul>
+        </section>
+      </div>
+    </div>
+
+    <!-- ================= TAB 4: AAJ KA HISAAB (DAILY SUMMARY) ================= -->
+    <div id="panel-summary" role="tabpanel" aria-labelledby="tab-summary" hidden>
+      <div class="panel-stack">
+        <section class="surface-card" aria-labelledby="summaryKpiHeading">
+          <div class="card-head-row">
+            <div>
+              <h2 id="summaryKpiHeading" class="card-title">आज का पूरा हिसाब <span class="en-hint">Daily Summary</span></h2>
+              <p class="muted-copy" id="sumEntryCount">0 एंट्री आज</p>
+            </div>
+            <button type="button" id="speakSummaryBtn" class="btn-primary-pill">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              </svg>
+              <span>बोलकर सुनाएं</span>
+            </button>
+          </div>
+
+          <div class="summary-kpi-grid">
+            <div class="inner-kpi-panel">
+              <span class="stat-mini-label">आज की कुल बिक्री</span>
+              <strong class="kpi-huge-val" id="sumTodaySales">₹0</strong>
+              <span class="kpi-foot">Today's Total Sales</span>
+            </div>
+            <div class="inner-kpi-panel">
+              <span class="stat-mini-label">नकद मिले</span>
+              <strong class="kpi-huge-val stat-num-green" id="sumCashReceived">₹0</strong>
+              <span class="kpi-foot">Cash + Udhaar Collected</span>
+            </div>
+            <div class="inner-kpi-panel">
+              <span class="stat-mini-label">आज दिया उधार</span>
+              <strong class="kpi-huge-val stat-num-warm" id="sumCreditGiven">₹0</strong>
+              <span class="kpi-foot">New Credit Given</span>
+            </div>
+            <div class="inner-kpi-panel">
+              <span class="stat-mini-label">कुल मार्केट उधार</span>
+              <strong class="kpi-huge-val stat-num-danger" id="sumTotalPending">₹0</strong>
+              <span class="kpi-foot">Total Pending Udhaar</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Inline SVG Donut + Bar Chart & Top Selling Items -->
+        <div class="summary-split-grid">
+          <section class="surface-card" aria-labelledby="svgChartHeading">
+            <h3 id="svgChartHeading" class="card-title">आज का नकद बनाम उधार <span class="en-hint">Cash vs Credit</span></h3>
+            <div id="summarySvgChartWrap" class="svg-chart-wrap"></div>
+          </section>
+
+          <section class="surface-card" aria-labelledby="topSellingHeading">
+            <h3 id="topSellingHeading" class="card-title">सबसे ज़्यादा बिकने वाले सामान <span class="en-hint">Top Selling</span></h3>
+            <ul id="topSellingList" class="top-selling-bars" role="list"></ul>
+          </section>
+        </div>
+
+        <section class="surface-card demo-reset-panel" aria-labelledby="demoToolsHeading">
+          <div>
+            <h3 id="demoToolsHeading" class="card-title">डेमो डेटा रीसेट <span class="en-hint">Demo Controls</span></h3>
+            <p class="muted-copy">सारा डेटा लोकल <code>./data/store.json</code> में सेव होता है — बिना किसी API Key के 100% तैयार।</p>
+          </div>
+          <button type="button" id="resetDemoBtn" class="btn-danger-outline-pill">
+            🔄 Demo Data रीसेट करें
+          </button>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- 8. Minimal Calm Footer with Tiny AI Boost Pill -->
+  <footer class="sunrise-footer">
+    <div class="footer-inner">
+      <span>DukaanSaathi • भारतीय किराना दुकानदारों का आवाज़-प्रथम हमसफ़र</span>
+      <button type="button" id="aiBadgeBtn" class="footer-ai-pill" aria-label="AI Boost स्थिति जानकारी">
+        <span class="ai-dot" aria-hidden="true"></span>
+        <span id="aiBadgeText">AI boost: key not set</span>
+      </button>
+    </div>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

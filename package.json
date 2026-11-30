@@ -1,0 +1,17 @@
+{
+  "name": "dukaansaathi",
+  "version": "1.0.0",
+  "description": "Voice-first AI business co-pilot for Indian kirana and neighbourhood shop owners",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  },
+  "license": "MIT"
+}
